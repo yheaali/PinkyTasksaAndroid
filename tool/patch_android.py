@@ -5,6 +5,7 @@
 
 - يفعّل desugaring المطلوب لمكتبة الإشعارات
 - يضيف أذونات ومستقبلات التذكيرات
+- يضبط compileSdk على 37
 - يسمّي التطبيق PinkyTasks
 آمن للتشغيل أكثر من مرة: لا يكرر أي تعديل.
 """
@@ -20,6 +21,8 @@ if "isCoreLibraryDesugaringEnabled" not in s:
     s = s.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true", 1)
 if "desugar_jdk_libs" not in s:
     s += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+# بعض المكتبات الحديثة تتطلب compileSdk 37 أو أحدث
+s = re.sub(r"compileSdk\s*=\s*[^\n]+", "compileSdk = 37", s, count=1)
 gradle.write_text(s, encoding="utf-8")
 
 # ---- AndroidManifest.xml ----

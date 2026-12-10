@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.pinkytasks.app"
-    compileSdk = flutter.compileSdkVersion
+    // بعض المكتبات الحديثة تتطلب Android 17 (API 37) أو أحدث
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
