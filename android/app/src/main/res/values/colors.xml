@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خلفية وردية فاتحة جداً (نفس خلفية التطبيق) -->
+    <color name="pinky_background">#FFF5F7</color>
+</resources>

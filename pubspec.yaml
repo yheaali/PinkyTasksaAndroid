@@ -1,0 +1,54 @@
+# PinkyTasks 🌸 — نسخة Android (Flutter)
+# تطبيق مهام يومية بهوية وردية ناعمة، مطابق لنسخة iOS
+
+name: pinky_tasks
+description: "PinkyTasks - تطبيق مهام يومية بطابع وردي ناعم"
+publish_to: 'none'
+
+# 1.0.0 = رقم الإصدار الظاهر، +1 = رقم البناء (زيديه مع كل تحديث)
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # مكتبة Material الرسمية (انفصلت عن Flutter نفسه في الإصدارات الحديثة)
+  material_ui: ^1.13.0
+
+  # حفظ المهام والإعدادات محلياً على الجهاز
+  shared_preferences: ^2.5.6
+
+  # تذكير لطيف في وقت كل مهمة (إشعارات محلية)
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+
+  # تنسيق التواريخ بالعربية
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # خط عربي دائري ناعم (Baloo Bhaijaan 2) مضمّن داخل التطبيق
+  # فيشتغل بدون إنترنت، ويشبه خط .rounded في نسخة iOS
+  fonts:
+    - family: BalooBhaijaan2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BalooBhaijaan2-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BalooBhaijaan2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/BalooBhaijaan2-ExtraBold.ttf
+          weight: 800

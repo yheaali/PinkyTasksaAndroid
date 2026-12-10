@@ -1,0 +1,62 @@
+# يبني تطبيق PinkyTasks لأندرويد تلقائياً ويخرج ملف app-release.apk جاهزاً للتحميل
+# يشتغل عند كل push على main، أو يدوياً من تبويب Actions ← Run workflow
+
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 📥 تحميل الكود
+        uses: actions/checkout@v6
+
+      - name: ☕ تجهيز Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 💙 تجهيز Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      # لو رفعتِ المشروع بدون مجلد android/ ننشئه تلقائياً ثم نجهّزه للإشعارات
+      - name: 🛠️ إنشاء مجلد android عند الحاجة
+        run: |
+          if [ ! -f android/app/build.gradle.kts ] && [ ! -f android/app/build.gradle ]; then
+            echo "android/ غير موجود، سيتم إنشاؤه..."
+            flutter create --platforms android --org com.pinkytasks --project-name pinky_tasks .
+            python3 tool/patch_android.py
+          else
+            echo "android/ موجود ✔"
+          fi
+
+      - name: 📦 تحميل المكتبات
+        run: flutter pub get
+
+      - name: 🔍 فحص الكود
+        run: flutter analyze --no-fatal-infos
+
+      - name: 🧪 الاختبارات
+        run: flutter test
+
+      - name: 🏗️ بناء APK
+        run: flutter build apk --release
+
+      - name: 🌸 رفع ملف APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: PinkyTasks-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
